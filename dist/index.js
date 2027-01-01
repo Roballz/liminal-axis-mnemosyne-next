@@ -1,4 +1,4 @@
-// Only TT/ST integration in the preview. No host engine, chat or settings imports.
+// Menu adapter. The optional Android Back adapter lives in tt-back.js.
 const hostId = 'mnemosyne-next-host';
 const menuId = 'mnemosyne-next-menu-item';
 const teardown = 'mnemosyne-next-dispose';
@@ -22,7 +22,7 @@ function install() {
   function styles() {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = new URL('./style.css?ver=0.1.0', import.meta.url).href;
+    link.href = new URL('./style.css?ver=0.2.0', import.meta.url).href;
     return new Promise((resolve, reject) => {
       link.onload = resolve;
       link.onerror = () => reject(new Error('Next stylesheet failed to load'));
@@ -37,7 +37,7 @@ function install() {
     try {
       if (!preview) {
         label.textContent = title + ' · 加载中…';
-        const [app] = await Promise.all([import('./app.js?ver=0.1.0'), styles()]);
+        const [app] = await Promise.all([import('./app.js?ver=0.2.0'), styles()]);
         if (disposed || !host.isConnected) return;
         preview = app.createPreview(root);
       }

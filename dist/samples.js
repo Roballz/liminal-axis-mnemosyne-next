@@ -44,8 +44,8 @@ export const samples = {
     '前情候选　灯室重启\n地点候选　北岬灯塔 · 观测室\n没有连接聊天或模型，以下仅演示从候选资料回查来源。', ['previous', 'room']),
   organize: card('资料整理', '待核对 · 1 项', 'Folders', '本楼将录音机和存储卡分开记录。可查看两件物品的去向。', ['m7', 'chip']),
   choose: card('本轮指定注入', '候选示例 · 未指定', 'ScanLine', '可查看资料内容。本批不改变提示词或下一轮发送内容。', ['chart', 'log']),
-  scope: card('试装范围', 'Mnemosyne Next · v0.1.0', 'ShieldCheck',
-    '第 01 批 · 只读样本\n本版只保存界面偏好。没有读取聊天、接管生成、调用模型或写入日用档案。\n故事与待办均为示例，未接入备份。可在扩展管理中单独停用 Next 并重载。', [])
+  scope: card('试装范围', 'Mnemosyne Next · v0.2.0', 'ShieldCheck',
+    '第 02a 批 · 单手导航试装\n本版只保存界面偏好。没有读取聊天、接管生成、调用模型或写入日用档案。\n故事与待办均为示例，未接入备份。可在扩展管理中单独停用 Next 并重载。', [])
 };
 
 export function search(query) {
