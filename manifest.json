@@ -3,10 +3,11 @@
   "loading_order": 100,
   "requires": [],
   "optional": [],
-  "js": "dist/index.js?ver=0.2.0",
+  "js": "dist/index.js?ver=0.3.0",
   "author": "Roballz",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "homePage": "https://github.com/Roballz/liminal-axis-mnemosyne-next",
+  "release_notes": "新增四档列表密度、模块覆盖、阅读排版与动效预览。新增 Next 版本检查、确认安装和安装后刷新。",
   "auto_update": false,
   "minimum_client_version": "1.12.13"
 }
