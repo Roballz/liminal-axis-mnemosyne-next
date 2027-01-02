@@ -17,14 +17,14 @@ function install() {
   entry.innerHTML = '<a class="list-group-item" href="#" id="' + menuId + '" title="' + title +
     '"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>' + title + '</span></a>';
   const label = entry.querySelector('span');
-  let preview, updater, loading = false, disposed = false;
+  let preview, updater, chat, prefs, loading = false, disposed = false;
   function showUpdate() {
     const info = updater?.state;
     const msg = title + (info?.ready ? ' · 待刷新' : info?.available ? ' · 新版 ' + info.latest : '');
     if (!loading && label.textContent !== msg) label.textContent = msg;
     preview?.syncUpdates();
   }
-  const updatesReady = import('./updates.js?ver=0.3.0').then(({ createUpdates }) => {
+  const updatesReady = import('./updates.js?ver=0.4.0').then(({ createUpdates }) => {
     if (disposed) return;
     updater = createUpdates({
       notify: showUpdate,
@@ -35,7 +35,7 @@ function install() {
   function styles() {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = new URL('./style.css?ver=0.3.0', import.meta.url).href;
+    link.href = new URL('./style.css?ver=0.4.0', import.meta.url).href;
     return new Promise((resolve, reject) => {
       link.onload = resolve;
       link.onerror = () => reject(new Error('Next stylesheet failed to load'));
@@ -43,18 +43,25 @@ function install() {
     });
   }
 
-  entry.addEventListener('click', async event => {
-    event.preventDefault();
+  const chatReady = Promise.all([import('./state.js?ver=0.4.0'), import('./chat.js?ver=0.4.0')])
+    .then(([state,ui]) => {
+      if (disposed) return;
+      prefs = state.preferences();
+      chat = ui.chatSurface(root,prefs,open);
+    });
+  chatReady.catch(error => console.warn('[Mnemosyne Next] 聊天入口不可用', error));
+  entry.addEventListener('click', event => { event.preventDefault(); open('open'); });
+  async function open(action) {
     if (loading || disposed) return;
     loading = true;
     try {
       if (!preview) {
         label.textContent = title + ' · 加载中…';
-        const [app] = await Promise.all([import('./app.js?ver=0.3.0'), styles(), updatesReady]);
+        const [app] = await Promise.all([import('./app.js?ver=0.4.0'), styles(), updatesReady, chatReady]);
         if (disposed || !host.isConnected) return;
-        preview = app.createPreview(root, updater);
+        preview = app.createPreview(root, updater, prefs, chat);
       }
-      preview.open();
+      preview.open(action);
       loading = false;
       showUpdate();
       if (entry.parentElement?.id === 'extensionsMenu') entry.parentElement.style.display = 'none';
@@ -62,13 +69,13 @@ function install() {
       if (disposed) return;
       preview?.dispose();
       preview = undefined;
-      root.textContent = '';
+      root.querySelector('link')?.remove();
       label.textContent = title + ' · 加载失败，请重载扩展';
       console.error('[Mnemosyne Next]', error);
     } finally {
       loading = false;
     }
-  });
+  }
 
   // While waiting for a lazy menu, observe insertions. Once attached, ignore chat subtree changes.
   let menu;
@@ -93,6 +100,7 @@ function install() {
     disposed = true;
     observer.disconnect();
     updater?.dispose();
+    chat?.dispose();
     preview?.dispose();
     entry.remove();
     host.remove();

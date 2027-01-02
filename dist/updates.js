@@ -1,5 +1,5 @@
 // Host adapter for Next only. Never send host headers or application data to GitHub.
-export const current = '0.3.0';
+export const current = '0.4.0';
 const folder = 'liminal-axis-mnemosyne-next';
 const home = 'https://github.com/Roballz/' + folder;
 const remote = 'https://raw.githubusercontent.com/Roballz/' + folder + '/main/manifest.json';
